@@ -2300,6 +2300,23 @@ void zds_tests()
         Expect(zut_etag_digest(content)).ToBe(write_etag);
       });
 
+      it("should accept a matching etag when updating a binary data set", [&]() -> void
+      {
+        std::string dsn = get_random_ds(3);
+        created_dsns.push_back(dsn);
+        ZDS zds{};
+        create_seq(&zds, dsn);
+
+        zds.encoding_opts.data_type = eDataTypeBinary;
+        ZDSWriteOpts write_opts{.zds = &zds, .dsname = dsn};
+        ExpectWithContext(zds_write(write_opts, "original binary data"), zds.diag.e_msg).ToBe(RTNCD_SUCCESS);
+        const std::string original_etag(zds.etag);
+        Expect(original_etag.empty()).ToBe(false);
+
+        ExpectWithContext(zds_write(write_opts, "updated binary data"), zds.diag.e_msg).ToBe(RTNCD_SUCCESS);
+        Expect(std::string(zds.etag)).Not().ToBe(original_etag);
+      });
+
       it("should detect etag mismatch on write (conflict resolution)", [&]() -> void
       {
         std::string dsn = get_random_ds(3);
