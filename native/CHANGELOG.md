@@ -6,6 +6,7 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 
 ## Recent Changes
 
+- `c`: Escaped apostrophes in `zowex tool search` SuperC search patterns so literal apostrophes are handled correctly. [#1202](https://github.com/zowe/zo/issues/1202)
 - `c`: Set a minimum hardware architecture level (`ZosMinArch=11`). [#1249](https://github.com/zowe/zo/issues/1249)
 
 ## `1.2.1`
