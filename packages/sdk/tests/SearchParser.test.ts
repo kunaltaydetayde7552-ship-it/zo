@@ -46,6 +46,17 @@ describe("parseSearchOutput", () => {
         expect(result.summary.membersWithLines).toBe(1);
     });
 
+    it("unescapes apostrophes in the search pattern", () => {
+        const output = [
+            "     SEARCH-FOR SUMMARY SECTION            SRCH DSN: USER.DATA",
+            "    SRCHFOR 'O''BRIEN'",
+        ].join("\n");
+
+        const result = parseSearchOutput(output);
+
+        expect(result.summary.searchPattern).toBe("O'BRIEN");
+    });
+
     it("should parse PDS search with multiple members", () => {
         const output = [
             "\f  ASMFSUPC    -     MVS FILE/LINE/WORD/BYTE/SFOR COMPARE UTILITY- V1R6M0  (2021/11/01)  2026/04/21   8.53    PAGE     1",

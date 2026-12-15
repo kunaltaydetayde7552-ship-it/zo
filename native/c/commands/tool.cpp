@@ -236,7 +236,22 @@ int handle_tool_search(InvocationContext &context)
   }
 
   // Build super c selection criteria
-  std::string data = " SRCHFOR '" + pattern + "'\n";
+  // SuperC uses two apostrophes to represent one literal apostrophe inside
+  // the quoted search pattern (for example, O''BRIEN represents O'BRIEN).
+  std::string escaped_pattern;
+  escaped_pattern.reserve(pattern.size());
+  for (const char character : pattern)
+  {
+    if (character == '\'')
+    {
+      escaped_pattern += "''";
+    }
+    else
+    {
+      escaped_pattern += character;
+    }
+  }
+  std::string data = " SRCHFOR '" + escaped_pattern + "'\n";
 
   // Write control statements
   ZDS zds{};

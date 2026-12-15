@@ -151,9 +151,9 @@ export function parseSearchOutput(output: string): SearchResult {
         }
 
         // parse search pattern, e.g.: SRCHFOR 'IEF'
-        const patternMatch = line.match(/SRCHFOR\s+'([^']+)'/);
+        const patternMatch = line.match(/SRCHFOR\s+'((?:''|[^'])+)'/);
         if (patternMatch) {
-            searchPattern = patternMatch[1];
+            searchPattern = patternMatch[1].replace(/''/g, "'");
         }
     }
 
